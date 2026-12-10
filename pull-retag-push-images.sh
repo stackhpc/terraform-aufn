@@ -41,7 +41,7 @@ registry=quay.io
 acct=openstack.kolla
 
 if type apt 2>/dev/null; then
-    tag=${1:-2026.1-ubuntu-jammy}
+    tag=${1:-2026.1-ubuntu-noble}
 else
     tag=${1:-2026.1-rocky-10}
 fi
@@ -141,17 +141,9 @@ prometheus-openstack-exporter
 prometheus-openstack-network-exporter
 prometheus-server
 proxysql
-rabbitmq"
-
-if type apt 2>/dev/null; then
-images="${images}
-redis
-redis-sentinel"
-else
-images="${images}
+rabbitmq
 valkey-server
 valkey-sentinel"
-fi
 
 for image in $images; do
     echo "Processing $acct/$image:$tag..."
